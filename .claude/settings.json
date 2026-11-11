@@ -14,14 +14,17 @@
       }
     }
   },
-  "outputStyle": "Learning",
+  "outputStyle": "default",
   "feedbackDrafts": "notify",
   "advisorModel": "fable",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "editorMode": "normal",
+  "autoCompactEnabled": true,
+  "idleCompaction": true,
   "switchModelsOnFlag": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "promptSuggestionEnabled": false
 }
