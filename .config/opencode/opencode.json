@@ -78,7 +78,8 @@
         "timeout": {
           "catalog": 15000,
           "execution": 15000
-        }
+        },
+        "disabled": true
       }
     }
   },
