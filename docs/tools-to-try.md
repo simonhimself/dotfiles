@@ -30,12 +30,15 @@ Status: `idea` → `trying` → `adopted` / `dropped`
 
 | Tool | Why I want it | Status | Link |
 |------|---------------|--------|------|
+| Hex | Local voice dictation for macOS, Windows and Linux | idea | [anomalyco/hex](https://github.com/anomalyco/hex) |
+| Clip | Quickly record, trim, crop and paste screen recordings on macOS | idea | [anomalyco/clip](https://github.com/anomalyco/clip) |
 
 ## Development
 
 | Tool | Why I want it | Status | Link |
 |------|---------------|--------|------|
 | Rune | Native, GPU-rendered Rust UI framework (macOS, Windows, Linux, web) by Anomaly; apps run headless so agents can render PNGs and check their own work. Pre-release | idea | [anomalyco/rune](https://github.com/anomalyco/rune) |
+| OpenWiki | Generate and maintain Markdown wikis for coding-agent context or personal knowledge, with OpenCode integration | idea | [OpenWiki docs](https://docs.langchain.com/oss/openwiki/) |
 
 ## Adopted
 
