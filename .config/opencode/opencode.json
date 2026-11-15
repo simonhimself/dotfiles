@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "claude-code/claude-opus-5-5",
+  "model": "claude-agent/opus",
   "default_agent": "orchestrator",
   "permissions": [
     { "action": "*", "resource": "*", "effect": "allow" },
@@ -52,6 +52,11 @@
         "type": "remote",
         "url": "https://mcp.context7.com/mcp"
       },
+      "doop": {
+        "type": "remote",
+        "url": "https://doop.design/mcp",
+        "disabled": false
+      },
       "cloudflare": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp"
@@ -80,6 +85,14 @@
           "execution": 15000
         },
         "disabled": true
+      },
+      "paper": {
+        "type": "local",
+        "command": [
+          "/Users/simonhimself/.paper/bin/paper",
+          "mcp"
+        ],
+        "disabled": false
       }
     }
   },
@@ -93,5 +106,8 @@
     },
     "@openchamber/opencode-claude"
   ],
-  "warming": true
+  "warming": true,
+  "disabled_providers": [
+    "claude-code"
+  ]
 }
