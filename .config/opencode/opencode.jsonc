@@ -1,0 +1,152 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "claude-code/claude-opus-5-5",
+  "default_agent": "orchestrator",
+  "agents": {
+    "orchestrator": {
+      // "model": "provider/model#variant", // omit to inherit
+      "description": "Primary orchestrator that delegates execution to fresh, focused worker subagents, favors useful parallelism, and owns review and final acceptance.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "worker", "effect": "allow" },
+        { "action": "subagent", "resource": "worker-low", "effect": "allow" },
+        { "action": "subagent", "resource": "worker-high", "effect": "allow" }
+      ],
+      "system": "{file:prompts/orchestrator.md}"
+    },
+    "worker-low": {
+      // "model": "provider/model#variant", // omit to inherit
+      "description": "Execution worker for straightforward, bounded tasks and quick checks.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    },
+    "worker": {
+      // "model": "provider/model#variant", // omit to inherit
+      "description": "Execution worker for bounded research, implementation, and verification delegated by the orchestrator, working sequentially or in parallel with independently scoped workers.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    },
+    "worker-high": {
+      // "model": "provider/model#variant", // omit to inherit
+      "description": "Execution worker for complex debugging, difficult implementation, and deep analysis.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    }
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git checkout *", "effect": "ask" }
+  ],
+  "providers": {
+    "openai": {
+      "settings": {
+        "compaction": { "type": "native" }
+      },
+      "models": {
+        "gpt-6-astra": {
+          "settings": {
+            "reasoningEffort": "medium"
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa,web_search_advanced_exa",
+        "oauth": false,
+        "headers": {
+          "x-api-key": "{file:~/.config/opencode/secrets/exa-api-key}"
+        },
+        "timeout": {
+          "catalog": 60000,
+          "execution": 60000
+        }
+      },
+      "chrome": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+        "disabled": true
+      },
+      "chrome-headless": {
+        "type": "local",
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--headless"],
+        "disabled": true
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-docs": {
+        "type": "remote",
+        "url": "https://docs.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-bindings": {
+        "type": "remote",
+        "url": "https://bindings.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-builds": {
+        "type": "remote",
+        "url": "https://builds.mcp.cloudflare.com/mcp"
+      },
+      "cloudflare-observability": {
+        "type": "remote",
+        "url": "https://observability.mcp.cloudflare.com/mcp"
+      },
+      "ibkr": {
+        "type": "remote",
+        "url": "https://api.ibkr.com/v1/api/mcp-public",
+        "timeout": {
+          "catalog": 15000,
+          "execution": 15000
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "package": "/Users/simonhimself/.dotfiles/.config/opencode/panes/opencode-panes",
+      "options": {
+        "apiBaseUrl": "https://opencode-panes.simons.workers.dev",
+        "uploadKey": "{file:~/.config/opencode/secrets/opencode-panes-create-key}"
+      }
+    },
+    "@openchamber/opencode-claude"
+  ],
+  "warming": true
+}

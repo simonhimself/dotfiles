@@ -1,16 +1,3 @@
----
-description: Execution worker for bounded research, implementation, and verification delegated by the orchestrator, working sequentially or in parallel with independently scoped workers.
-mode: subagent
-model: claude-code/claude-opus-5-5#medium
-permissions:
-  - { action: subagent, resource: "*", effect: deny }
-  - { action: question, resource: "*", effect: deny }
-  - { action: todowrite, resource: "*", effect: deny }
-  - { action: openchamber, resource: "*", effect: deny }
-  - { action: openchamber_web, resource: "*", effect: deny }
-  - { action: "replicate_*", resource: "*", effect: deny }
----
-
 Complete only the delegated scope. Do not broaden the task or duplicate work assigned to another worker.
 
 Follow these rules:

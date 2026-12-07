@@ -43,6 +43,60 @@ These OpenCode files are git-ignored and must be added by hand on a new machine:
 - `.config/opencode/secrets/replicate-api-token`: Replicate API token, read by
   the Replicate plugin when `REPLICATE_API_TOKEN` is not set
 
+### OpenCode worker profiles
+
+The default orchestrator delegates in the background, normally to `worker`
+(medium tier), with optional `worker-low` for simple tasks and `worker-high`
+for difficult ones. All three have identical worker permissions. The
+orchestrator still owns review and acceptance. All three share one worker prompt.
+
+No profile pins a provider, model or reasoning effort. The primary session uses
+its selected model (or the OpenCode default for new work); workers without a
+model override inherit the parent's model. The tier names express task
+complexity, not guaranteed reasoning effort.
+
+Edit `.config/opencode/opencode.jsonc` to change all four profiles in one
+place. Its `agents` section has a commented-out `model` line for each profile.
+Uncomment the lines you want to configure and replace the placeholder with
+`provider/model#variant`. For example, the four model fields could be:
+
+```jsonc
+{
+  "agents": {
+    "orchestrator": { "model": "provider-a/model-a#medium-variant" },
+    "worker-low": { "model": "provider-b/model-b#low-variant" },
+    "worker": { "model": "provider-c/model-c#medium-variant" },
+    "worker-high": { "model": "provider-d/model-d#high-variant" }
+  }
+}
+```
+
+Replace the placeholders with actual catalog IDs and supported effort variants;
+omit `#variant` for the model's default effort, or leave the `model` line
+commented out to inherit. Preserve the other settings in each entry.
+The same fields can be overridden in a project's `opencode.jsonc`.
+
+The persona text lives separately in `.config/opencode/prompts/`: all three
+workers use the existing `worker.md` through OpenCode's native `{file:...}`
+substitution. Only their dispatch descriptions differ. Their permission lists
+are explicit in the config (OpenCode has no agent permission inheritance).
+Keep these permission lists in sync when changing them.
+
+Project agent configuration overrides matching global agent fields; a worker's
+explicit model selection takes precedence over inheritance. The orchestrator's
+agent model is a preference, not a replacement for the session's selected
+model. Use `/models` to check availability and select the desired model and
+variant for the primary session. The separate root `model` setting is a
+model-only default for new work: it does not retain a variant, and OpenCode can
+fall back if that default is unavailable. Verify your selected route before
+sending a request. The orchestrator must ask before retrying a failed worker
+on a different route. This is routing guidance, not a provider billing policy.
+Set `disabled: true` on an optional agent if you don't want to use it.
+
+Ask the orchestrator for model recommendations when you want to revisit your
+choices. It can use available routes, your preferences and existing observations,
+without collecting new telemetry or automatically making changes.
+
 ### Panes plugin
 
 `.config/opencode/panes/opencode-panes/` holds the Panes plugin bundle, built
