@@ -80,8 +80,7 @@ The persona text lives separately in `.config/opencode/prompts/`: all three
 workers use the existing `worker.md` through OpenCode's native `{file:...}`
 substitution. Only their dispatch descriptions differ. Their permission lists
 are explicit in the config (OpenCode has no agent permission inheritance).
-Run `node scripts/check-opencode-profiles.mjs` after changing them to check
-that the shared prompt and restrictions stay in sync.
+Keep these permission lists in sync when changing them.
 
 Project agent configuration overrides matching global agent fields; a worker's
 explicit model selection takes precedence over inheritance. The orchestrator's
