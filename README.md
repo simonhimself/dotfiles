@@ -48,19 +48,17 @@ These OpenCode files are git-ignored and must be added by hand on a new machine:
 The default orchestrator delegates in the background, normally to `worker`
 (medium tier), with optional `worker-low` for simple tasks and `worker-high`
 for difficult ones. All three have identical worker permissions. The
-orchestrator still owns review and acceptance. Keep the worker instructions
-and permissions in sync across all three profiles when editing them.
+orchestrator still owns review and acceptance. All three share one worker prompt.
 
 No profile pins a provider, model or reasoning effort. The primary session uses
 its selected model (or the OpenCode default for new work); workers without a
 model override inherit the parent's model. The tier names express task
 complexity, not guaranteed reasoning effort.
 
-To customise each profile independently, add a `model: provider/model#variant`
-field to its Markdown frontmatter, or set `agents.<id>.model` in your global
-OpenCode config or a project's `opencode.jsonc`. Replace all placeholders below
-with actual catalog IDs and supported effort variants; omit `#variant` if you
-want the model's default effort.
+Edit `.config/opencode/opencode.json` to change all four profiles in one
+place. Its `agents` section has an entry for each profile. Add a `model`
+field to whichever entries you want to configure, using `provider/model#variant`.
+For example, the four model fields could be:
 
 ```jsonc
 {
@@ -72,6 +70,18 @@ want the model's default effort.
   }
 }
 ```
+
+Add only these fields to the existing entries, preserving their other settings.
+Replace the placeholders with actual catalog IDs and supported effort variants;
+omit `#variant` for the model's default effort, or omit `model` entirely to inherit.
+The same fields can be overridden in a project's `opencode.jsonc`.
+
+The persona text lives separately in `.config/opencode/prompts/`: all three
+workers use the existing `worker.md` through OpenCode's native `{file:...}`
+substitution. Only their dispatch descriptions differ. Their permission lists
+are explicit in the config (OpenCode has no agent permission inheritance).
+Run `node scripts/check-opencode-profiles.mjs` after changing them to check
+that the shared prompt and restrictions stay in sync.
 
 Project agent configuration overrides matching global agent fields; a worker's
 explicit model selection takes precedence over inheritance. The orchestrator's

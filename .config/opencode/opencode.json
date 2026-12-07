@@ -2,6 +2,58 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "claude-code/claude-opus-5-5",
   "default_agent": "orchestrator",
+  "agents": {
+    "orchestrator": {
+      "description": "Primary orchestrator that delegates execution to fresh, focused worker subagents, favors useful parallelism, and owns review and final acceptance.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "worker", "effect": "allow" },
+        { "action": "subagent", "resource": "worker-low", "effect": "allow" },
+        { "action": "subagent", "resource": "worker-high", "effect": "allow" }
+      ],
+      "system": "{file:prompts/orchestrator.md}"
+    },
+    "worker-low": {
+      "description": "Execution worker for straightforward, bounded tasks and quick checks.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    },
+    "worker": {
+      "description": "Execution worker for bounded research, implementation, and verification delegated by the orchestrator, working sequentially or in parallel with independently scoped workers.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    },
+    "worker-high": {
+      "description": "Execution worker for complex debugging, difficult implementation, and deep analysis.",
+      "mode": "subagent",
+      "permissions": [
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "todowrite", "resource": "*", "effect": "deny" },
+        { "action": "openchamber", "resource": "*", "effect": "deny" },
+        { "action": "openchamber_web", "resource": "*", "effect": "deny" },
+        { "action": "replicate_*", "resource": "*", "effect": "deny" }
+      ],
+      "system": "{file:prompts/worker.md}"
+    }
+  },
   "permissions": [
     { "action": "*", "resource": "*", "effect": "allow" },
     { "action": "shell", "resource": "*", "effect": "allow" },
