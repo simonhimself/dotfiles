@@ -55,10 +55,10 @@ its selected model (or the OpenCode default for new work); workers without a
 model override inherit the parent's model. The tier names express task
 complexity, not guaranteed reasoning effort.
 
-Edit `.config/opencode/opencode.json` to change all four profiles in one
-place. Its `agents` section has an entry for each profile. Add a `model`
-field to whichever entries you want to configure, using `provider/model#variant`.
-For example, the four model fields could be:
+Edit `.config/opencode/opencode.jsonc` to change all four profiles in one
+place. Its `agents` section has a commented-out `model` line for each profile.
+Uncomment the lines you want to configure and replace the placeholder with
+`provider/model#variant`. For example, the four model fields could be:
 
 ```jsonc
 {
@@ -71,9 +71,9 @@ For example, the four model fields could be:
 }
 ```
 
-Add only these fields to the existing entries, preserving their other settings.
 Replace the placeholders with actual catalog IDs and supported effort variants;
-omit `#variant` for the model's default effort, or omit `model` entirely to inherit.
+omit `#variant` for the model's default effort, or leave the `model` line
+commented out to inherit. Preserve the other settings in each entry.
 The same fields can be overridden in a project's `opencode.jsonc`.
 
 The persona text lives separately in `.config/opencode/prompts/`: all three

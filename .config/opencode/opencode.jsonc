@@ -4,6 +4,7 @@
   "default_agent": "orchestrator",
   "agents": {
     "orchestrator": {
+      // "model": "provider/model#variant", // omit to inherit
       "description": "Primary orchestrator that delegates execution to fresh, focused worker subagents, favors useful parallelism, and owns review and final acceptance.",
       "mode": "primary",
       "permissions": [
@@ -15,6 +16,7 @@
       "system": "{file:prompts/orchestrator.md}"
     },
     "worker-low": {
+      // "model": "provider/model#variant", // omit to inherit
       "description": "Execution worker for straightforward, bounded tasks and quick checks.",
       "mode": "subagent",
       "permissions": [
@@ -28,6 +30,7 @@
       "system": "{file:prompts/worker.md}"
     },
     "worker": {
+      // "model": "provider/model#variant", // omit to inherit
       "description": "Execution worker for bounded research, implementation, and verification delegated by the orchestrator, working sequentially or in parallel with independently scoped workers.",
       "mode": "subagent",
       "permissions": [
@@ -41,6 +44,7 @@
       "system": "{file:prompts/worker.md}"
     },
     "worker-high": {
+      // "model": "provider/model#variant", // omit to inherit
       "description": "Execution worker for complex debugging, difficult implementation, and deep analysis.",
       "mode": "subagent",
       "permissions": [
