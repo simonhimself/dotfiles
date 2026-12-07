@@ -45,34 +45,44 @@ These OpenCode files are git-ignored and must be added by hand on a new machine:
 
 ### OpenCode worker profiles
 
-The default orchestrator uses `claude-code/claude-opus-5-5#medium`. It delegates
-in the background, normally to `worker` (medium), with optional `worker-low`
-for simple tasks and `worker-high` for difficult ones. All three use the same
-Claude Code model route by default and have identical worker permissions.
-The orchestrator still owns review and acceptance. Keep worker instructions and
-permissions in sync across all three profiles when editing them.
+The default orchestrator delegates in the background, normally to `worker`
+(medium tier), with optional `worker-low` for simple tasks and `worker-high`
+for difficult ones. All three have identical worker permissions. The
+orchestrator still owns review and acceptance. Keep the worker instructions
+and permissions in sync across all three profiles when editing them.
 
-To customise model and effort, change the `model: provider/model#variant`
-frontmatter in `.config/opencode/agents/<profile>.md`, or override an agent
-in a project's `opencode.jsonc`, for example:
+No profile pins a provider, model or reasoning effort. The primary session uses
+its selected model (or the OpenCode default for new work); workers without a
+model override inherit the parent's model. The tier names express task
+complexity, not guaranteed reasoning effort.
+
+To customise each profile independently, add a `model: provider/model#variant`
+field to its Markdown frontmatter, or set `agents.<id>.model` in your global
+OpenCode config or a project's `opencode.jsonc`. Replace all placeholders below
+with actual catalog IDs and supported effort variants; omit `#variant` if you
+want the model's default effort.
 
 ```jsonc
 {
   "agents": {
-    "worker-low": { "model": "claude-code/claude-opus-5-5#low" },
-    "worker-high": { "model": "claude-code/claude-opus-5-5#high" }
+    "orchestrator": { "model": "provider-a/model-a#medium-variant" },
+    "worker-low": { "model": "provider-b/model-b#low-variant" },
+    "worker": { "model": "provider-c/model-c#medium-variant" },
+    "worker-high": { "model": "provider-d/model-d#high-variant" }
   }
 }
 ```
 
-Use `/models` to check that the route and effort variant are actually available
-in your project. Set `disabled: true` on an optional agent if you don't want to
-use it. Explicit session model choices are retained; the root `model` setting
-is a model-only default, not an effort selector. OpenCode can fall back from
-an unavailable root default, so verify the selected model before sending a
-request. The orchestrator is instructed not to retry failed delegation on a
-different route without approval. This is routing guidance, not a provider
-billing policy.
+Project agent configuration overrides matching global agent fields; a worker's
+explicit model selection takes precedence over inheritance. The orchestrator's
+agent model is a preference, not a replacement for the session's selected
+model. Use `/models` to check availability and select the desired model and
+variant for the primary session. The separate root `model` setting is a
+model-only default for new work: it does not retain a variant, and OpenCode can
+fall back if that default is unavailable. Verify your selected route before
+sending a request. The orchestrator must ask before retrying a failed worker
+on a different route. This is routing guidance, not a provider billing policy.
+Set `disabled: true` on an optional agent if you don't want to use it.
 
 Ask the orchestrator for model recommendations when you want to revisit your
 choices. It can use available routes, your preferences and existing observations,

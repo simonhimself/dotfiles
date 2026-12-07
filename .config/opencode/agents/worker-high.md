@@ -1,7 +1,6 @@
 ---
-description: High-effort execution worker for complex debugging, difficult implementation, and deep analysis.
+description: Execution worker profile for complex debugging, difficult implementation, and deep analysis.
 mode: subagent
-model: claude-code/claude-opus-5-5#high
 permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: question, resource: "*", effect: deny }

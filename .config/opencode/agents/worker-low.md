@@ -1,7 +1,6 @@
 ---
-description: Low-effort execution worker for straightforward, bounded tasks and quick checks.
+description: Execution worker profile for straightforward, bounded tasks and quick checks.
 mode: subagent
-model: claude-code/claude-opus-5-5#low
 permissions:
   - { action: subagent, resource: "*", effect: deny }
   - { action: question, resource: "*", effect: deny }
