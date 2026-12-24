@@ -3,12 +3,15 @@
 - Ask before deleting any files or directories
 - Don't modify .env files without explicit permission
 - Create a new git branch before starting any feature work
-- Don't push to git without asking first
 - Write a brief summary of changes before committing
 - Write clear comments to preserve intent for future agent sessions
 - Use semantic commit messages in the format: type(scope): description
 - Verify changes work before reporting a task as done
 
-## OpenCode School
+## Google Workspace (gog)
 
-My OpenCode School student ID is crafty-maker-1390. When I mention school, lessons, progress, exercises, enrollment, or my student ID, use this ID to fetch my OpenCode School data as needed. For the full OpenCode School agent protocol, fetch https://opencode.school/llms.txt
+These rules override the installed gog skills, which favor broad access.
+
+- When re-authorizing gog, keep the account's existing services exactly; never use `--services all-user` or add services without asking me
+- Never complete Google sign-in or consent on my behalf; give me the command to run myself
+- Gmail sending is blocked on purpose (`gog config no-send`); don't remove the guard or bypass it without asking me
