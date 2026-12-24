@@ -1,0 +1,30 @@
+{
+  "name": "opencode-autoresearch",
+  "version": "0.2.3",
+  "private": true,
+  "description": "Autonomous experiment loop for OpenCode v2: measure, confirm, keep or revert, repeat",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "skills",
+    "docs",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.2.6"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "typescript": "^5.9.0"
+  },
+  "license": "MIT"
+}
