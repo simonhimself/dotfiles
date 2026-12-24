@@ -98,6 +98,106 @@
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "updatedAt": "2026-07-26T11:31:55.545Z"
     },
+    "gog": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.114Z",
+      "skillFolderHash": "817db8365080b6f25ba9d1fa46cb6dde6d6bc3d1",
+      "skillPath": ".agents/skills/gog/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.114Z"
+    },
+    "gog-calendar": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.122Z",
+      "skillFolderHash": "0aeab62e7ebafd7c3e618d7d82c2b7f3e1450e52",
+      "skillPath": ".agents/skills/gog-calendar/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.122Z"
+    },
+    "gog-docs": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.124Z",
+      "skillFolderHash": "1003b913ac3944a0d153e1f8fadd50fbeb314dfd",
+      "skillPath": ".agents/skills/gog-docs/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.124Z"
+    },
+    "gog-drive": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.125Z",
+      "skillFolderHash": "e20c3e6602732202e7ae28c248f5802ede4b521f",
+      "skillPath": ".agents/skills/gog-drive/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.125Z"
+    },
+    "gog-forms": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.126Z",
+      "skillFolderHash": "3685b27c3aeb09e10297629f056b3d1aedeb2baf",
+      "skillPath": ".agents/skills/gog-forms/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.126Z"
+    },
+    "gog-gmail": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.127Z",
+      "skillFolderHash": "8151d9e560d850f1f5f2d9b53a1db464db77bb3c",
+      "skillPath": ".agents/skills/gog-gmail/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.127Z"
+    },
+    "gog-inbox-triage": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.128Z",
+      "skillFolderHash": "2fdc10ff0771587341bead11dc1355c6a23baf83",
+      "skillPath": ".agents/skills/gog-inbox-triage/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.128Z"
+    },
+    "gog-meeting-prep": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.129Z",
+      "skillFolderHash": "7776e78778a85b459d8db5395a585df0bddff226",
+      "skillPath": ".agents/skills/gog-meeting-prep/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.129Z"
+    },
+    "gog-sheets": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.130Z",
+      "skillFolderHash": "7bbc7b036ec52b46ca0ebc108aa7c68de1e83e7f",
+      "skillPath": ".agents/skills/gog-sheets/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.130Z"
+    },
+    "gog-slides": {
+      "commit": "c562c14dafcd88c5ca82ad5898ee3f272c672740",
+      "installedAt": "2026-12-05T10:50:05.131Z",
+      "skillFolderHash": "e37651eb13f128e05b52796637d1fd2342a03ea5",
+      "skillPath": ".agents/skills/gog-slides/SKILL.md",
+      "source": "openclaw/gogcli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/gogcli.git",
+      "updatedAt": "2026-12-05T10:50:05.131Z"
+    },
     "grill-me": {
       "installedAt": "2026-08-22T18:02:33.999Z",
       "pluginName": "mattpocock-skills",
