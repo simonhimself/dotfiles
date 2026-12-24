@@ -41,12 +41,12 @@
       "chrome": {
         "type": "local",
         "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
-        "disabled": true
+        "disabled": false
       },
       "chrome-headless": {
         "type": "local",
         "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--headless"],
-        "disabled": true
+        "disabled": false
       },
       "context7": {
         "type": "remote",
@@ -55,15 +55,17 @@
       "doop": {
         "type": "remote",
         "url": "https://doop.design/mcp",
-        "disabled": false
+        "disabled": true
       },
       "cloudflare": {
         "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp"
+        "url": "https://mcp.cloudflare.com/mcp",
+        "disabled": true
       },
       "cloudflare-docs": {
         "type": "remote",
-        "url": "https://docs.mcp.cloudflare.com/mcp"
+        "url": "https://docs.mcp.cloudflare.com/mcp",
+        "disabled": true
       },
       "cloudflare-bindings": {
         "type": "remote",
@@ -84,7 +86,11 @@
           "catalog": 15000,
           "execution": 15000
         },
-        "disabled": true
+        "disabled": false
+      },
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp"
       },
       "paper": {
         "type": "local",
@@ -92,6 +98,23 @@
           "/Users/simonhimself/.paper/bin/paper",
           "mcp"
         ],
+        "disabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/simonhimself/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/simonhimself",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "elevenlabs": {
+        "type": "remote",
+        "url": "https://api.elevenlabs.io/v1/mcp",
         "disabled": false
       }
     }
@@ -103,11 +126,13 @@
         "apiBaseUrl": "https://opencode-panes.simons.workers.dev",
         "uploadKey": "{file:~/.config/opencode/secrets/opencode-panes-create-key}"
       }
-    },
-    "@openchamber/opencode-claude"
+    }
   ],
   "warming": true,
   "disabled_providers": [
     "claude-code"
-  ]
+  ],
+  "websearch": {
+    "provider": "exa"
+  }
 }
