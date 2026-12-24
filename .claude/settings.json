@@ -14,9 +14,10 @@
       }
     }
   },
-  "outputStyle": "default",
+  "outputStyle": "Concise",
   "feedbackDrafts": "notify",
   "advisorModel": "fable",
+  "promptSuggestionEnabled": false,
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
@@ -25,6 +26,5 @@
   "idleCompaction": true,
   "switchModelsOnFlag": false,
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "promptSuggestionEnabled": false
+  "agentPushNotifEnabled": true
 }
