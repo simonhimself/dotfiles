@@ -24,6 +24,9 @@
 # Temporary local skill backups
 .agents/backup_skills/
 
+# Machine-local link to the default Blood compiler's bundled skill.
+/.agents/skills/blood
+
 # Sensitive files (add any you don't want to commit)
 # .secrets
 # .env

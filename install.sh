@@ -91,6 +91,18 @@ create_symlink "$DOTFILES_DIR/.claude/settings.json" "$HOME/.claude/settings.jso
 # This location is read by OpenCode, Claude Code, Cursor, and other agents
 create_symlink "$DOTFILES_DIR/.agents" "$HOME/.agents"
 
+# Follow the default Blood compiler's bundled skill, not a separate GitHub copy.
+blood_skill="$HOME/.blood/default/share/skill"
+blood_link="$HOME/.agents/skills/blood"
+if [ -f "$blood_skill/SKILL.md" ]; then
+    if [ ! -e "$blood_link" ] && [ ! -L "$blood_link" ]; then
+        ln -s "$blood_skill" "$blood_link"
+        echo "  Linked Blood's bundled skill: $blood_link"
+    elif [ ! "$blood_link" -ef "$blood_skill" ]; then
+        echo "  Warning: $blood_link already exists; leaving it unchanged." >&2
+    fi
+fi
+
 echo ""
 echo "========================================"
 echo "Done! Dotfiles installed successfully."
